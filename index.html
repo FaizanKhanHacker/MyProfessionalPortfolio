@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Faizan Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    body{
+      background:#070707;
+      color:#f0ece4;
+      font-family:'Manrope',sans-serif;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:24px;
+      padding:20px 8%;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:#070707;
+    }
+
+    .logo{
+      color:#f5c518;
+      font-family:'Anton',sans-serif;
+      letter-spacing:2px;
+      font-size:34px;
+      text-decoration:none;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-size:13px;
+      text-transform:uppercase;
+      transition:color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active{
+      color:#f5c518;
+    }
+
+    .hero,
+    .hero2{
+      min-height:calc(100vh - 73px);
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(280px,1fr);
+      align-items:center;
+      gap:50px;
+      padding:60px 8%;
+    }
+
+    .hero2.image-left .hero-image2{
+      order:-1;
+    }
+
+    .hero h1,
+    .hero2 h1{
+      font-family:'Anton',sans-serif;
+      font-size:clamp(4rem,10vw,8rem);
+      line-height:0.99;
+    }
+
+    .hero h1 span,
+    .hero2 h1 span{
+      color:#f5c518;
+    }
+
+    .hero p,
+    .hero2 p{
+      color:rgba(240,236,228,0.7);
+      margin:25px 0;
+      line-height:1.8;
+      max-width:500px;
+    }
+
+    .hero p{
+      font-size:clamp(1.05rem,1.4vw,1.35rem);
+      max-width:620px;
+    }
+
+    .hero2 p{
+      font-size:clamp(1.05rem,1.4vw,1.35rem);
+      line-height:1.8;
+      max-width:620px;
+    }
+
+    .highlight{
+      color:#f5c518;
+      font-weight:700;
+    }
+
+    .section-title{
+      color:#f5c518;
+      font-family:'Anton',sans-serif;
+      font-size:clamp(2.1rem,4vw,4.2rem);
+      line-height:1;
+      letter-spacing:1px;
+      margin-bottom:18px;
+      text-transform:uppercase;
+    }
+
+    .btn{
+      display:inline-block;
+      background:#f5c518;
+      color:black;
+      padding:14px 28px;
+      text-decoration:none;
+      font-weight:700;
+      transition:transform 0.3s ease, background 0.3s ease;
+    }
+
+    .btn:hover{
+      background:#ffd94d;
+      transform:translateY(-2px);
+    }
+
+    .hero-image,
+    .hero-image2{
+      width:100%;
+      height:min(70vh,620px);
+      border-radius:20px;
+      overflow:hidden;
+      background:#111111;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-image img,
+    .hero-image2 img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      display:block;
+    }
+
+    @media(max-width:900px){
+      nav{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:14px;
+        padding:18px 7%;
+      }
+
+      .logo{
+        font-size:40px;
+      }
+
+      .hero,
+      .hero2{
+        grid-template-columns:1fr;
+        min-height:auto;
+        gap:34px;
+        padding:42px 7%;
+      }
+
+      .hero h1{
+        font-size:clamp(3.2rem,16vw,5.6rem);
+      }
+
+      .hero p,
+      .hero2 p{
+        font-size:1.12rem;
+        line-height:1.75;
+      }
+
+      .section-title{
+        font-size:clamp(2rem,9vw,3.4rem);
+        margin-bottom:12px;
+      }
+
+      .hero2.image-left .hero-image2{
+        order:0;
+      }
+
+      .hero-image,
+      .hero-image2{
+        height:min(50vh,460px);
+      }
+
+      .btn{
+        margin-bottom:14px;
+        margin-right:10px;
+      }
+
+    }
+
+    @media(max-width:520px){
+      nav{
+        gap:12px;
+        padding:8px 12px 18px;
+      }
+
+      .logo{
+        font-size:36px;
+      }
+
+      .nav-links{
+        gap:17px;
+      }
+
+      .nav-links a{
+        font-size:12px;
+      }
+
+      .hero,
+      .hero2{
+        padding:34px 12px;
+        gap:28px;
+      }
+
+      .hero h1{
+        font-size:clamp(4.6rem,24vw,6.8rem);
+      }
+
+      .hero p,
+      .hero2 p{
+        font-size:18px;
+        line-height:1.7;
+      }
+
+      .section-title{
+        font-size:clamp(1.9rem,10vw,3rem);
+      }
+
+      .hero-image,
+      .hero-image2{
+        height:42vh;
+        border-radius:16px;
+      }
+
+      .btn{
+        width:100%;
+        max-width:260px;
+        text-align:center;
+      }
+
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><span style="color:white;">MD.</span><span> FAIZAN</span></a>  
+
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="skills-projects.html">Skills & Projects</a>
+    <a href="academics.html">Academics</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>MD.<br><span> FAIZAN</span></h1>
+
+      <p>
+        Hi, I&rsquo;m <span class="highlight">Mohammad Faizan</span> &mdash; a passionate tech professional focused on building <span class="highlight">strong technical skills</span> and continuously leveling up in the digital world. Based in India, I am driven by <span class="highlight">innovation</span>, <span class="highlight">problem-solving</span>, and the desire to create <span class="highlight">impactful work</span> in the technology industry.
+      </p>
+
+      <a href="academics.html" class="btn">Download Certificates</a>
+      <a href="contact.html" class="btn">Know more</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="profile.png" alt=" Faizan">
+    </div>
+  
+  </section>
+
+  <section class="hero2 image-left">
+
+    <div>
+
+      <h2 class="section-title">Global Tech Mindset</h2>
+
+      <p>
+        I aspire to contribute my expertise at an <span class="highlight">international level</span> and am open to <span class="highlight">global opportunities</span>, including relocating abroad. My goal is to grow alongside <span class="highlight">forward-thinking teams</span>, expand my experience across diverse environments, and make meaningful contributions through <span class="highlight">technology</span>.
+      </p>
+
+    </div>
+
+    
+    <div class="hero-image2">
+      <img src="portfolio.png" alt=" Faizan">
+    </div>
+
+  </section>
+
+  <section class="hero2">
+    <div>
+      <h2 class="section-title">Build. Learn. Improve.</h2>
+
+      <p>
+        I enjoy learning <span class="highlight">modern web technologies</span> and turning ideas into <span class="highlight">clean, useful digital experiences</span>. Every project helps me sharpen my thinking, improve my <span class="highlight">design sense</span>, and understand how real users interact with websites and applications.
+      </p>
+    </div>
+
+    <div class="hero-image2">
+      <img src="image3.png" alt="Faizan portfolio section">
+    </div>
+  </section>
+
+  <section class="hero2 image-left">
+    <div>
+      <h2 class="section-title">Strong Foundations</h2>
+
+      <p>
+        My focus is on building a <span class="highlight">strong foundation</span> in frontend development, programming concepts, and <span class="highlight">practical problem-solving</span>. I believe consistency, curiosity, and patience are the keys to becoming better in the <span class="highlight">technology field</span>.
+      </p>
+    </div>
+
+    <div class="hero-image2">
+      <img src="4.png" alt="Faizan learning section">
+    </div>
+  </section>
+
+  <section class="hero2">
+    <div>
+      <h2 class="section-title">Creative Logic</h2>
+
+      <p>
+        I am interested in projects that combine <span class="highlight">creativity with logic</span>, especially websites, dashboards, and <span class="highlight">digital tools</span> that are easy to use. I keep improving my skills by practicing, building, and learning from every <span class="highlight">challenge</span>.
+      </p>
+    </div>
+
+    <div class="hero-image2">
+      <img src="5.png" alt="Faizan projects section">
+    </div>
+  </section>
+
+  <section class="hero2 image-left">
+    <div>
+      <h2 class="section-title">Precision In Practice</h2>
+
+      <p>
+        <span class="highlight">Communication</span>, <span class="highlight">discipline</span>, and adaptability matter to me as much as technical knowledge. I want my work to reflect <span class="highlight">attention to detail</span>, respect for deadlines, and a sincere effort to create something valuable.
+      </p>
+    </div>
+
+    <div class="hero-image2">
+      <img src="2.png" alt="Faizan values section">
+    </div>
+  </section>
+
+  <section class="hero2">
+    <div>
+      <h2 class="section-title">Future Ready</h2>
+
+      <p>
+        Looking ahead, I want to grow into a <span class="highlight">confident professional</span> who can work with <span class="highlight">global teams</span> and contribute to meaningful technology projects. This portfolio represents my <span class="highlight">journey</span>, my progress, and the direction I am working toward.
+      </p>
+    </div>
+
+    <div class="hero-image2">   
+      <img src="1.png" alt="Faizan future section">
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

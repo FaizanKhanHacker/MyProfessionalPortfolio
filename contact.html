@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Faizan Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    body{
+      background:#070707;
+      color:#f0ece4;
+      font-family:'Manrope',sans-serif;
+      min-height:100vh;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:24px;
+      padding:20px 8%;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:#070707;
+    }
+
+    .logo{
+      color:#f5c518;
+      font-family:'Anton',sans-serif;
+      letter-spacing:2px;
+      font-size:34px;
+      text-decoration:none;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-size:13px;
+      text-transform:uppercase;
+      transition:color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active{
+      color:#f5c518;
+    }
+
+    .title{
+      padding:70px 8% 40px;
+      font-family:'Anton',sans-serif;
+      font-size:clamp(3rem,7vw,5rem);
+      line-height:1;
+    }
+
+    .title span{
+      color:#f5c518;
+    }
+
+    .contact-box{
+      margin:0 8% 70px;
+      background:#111111;
+      border:1px solid rgba(255,255,255,0.08);
+      padding:40px;
+      border-radius:18px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      max-width:760px;
+    }
+
+    .contact-box h3{
+      color:#f5c518;
+      margin-bottom:10px;
+    }
+
+    .contact-box p{
+      color:rgba(240,236,228,0.7);
+      line-height:1.8;
+      overflow-wrap:anywhere;
+    }
+
+    .contact-list{
+      display:grid;
+      gap:16px;
+    }
+
+    .contact-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      padding-bottom:16px;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-row:last-child{
+      padding-bottom:0;
+      border-bottom:0;
+    }
+
+    .contact-name{
+      color:#f0ece4;
+      font-weight:700;
+      font-size:1.05rem;
+    }
+
+    .contact-btn{
+      display:inline-block;
+      background:#f5c518;
+      color:#070707;
+      padding:10px 18px;
+      border-radius:4px;
+      text-decoration:none;
+      font-size:13px;
+      font-weight:700;
+      text-transform:uppercase;
+      transition:background 0.3s ease, transform 0.3s ease;
+    }
+
+    .contact-btn:hover{
+      background:#ffd94d;
+      transform:translateY(-2px);
+    }
+
+    @media(max-width:900px){
+      nav{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:14px;
+        padding:18px 7%;
+      }
+
+      .logo{
+        font-size:40px;
+      }
+
+      .contact-box{
+        padding:28px;
+      }
+
+      .contact-row{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+    }
+
+    @media(max-width:520px){
+      nav{
+        gap:12px;
+        padding:8px 12px 18px;
+      }
+
+      .logo{
+        font-size:36px;
+      }
+
+      .nav-links{
+        gap:17px;
+      }
+
+      .nav-links a{
+        font-size:12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><span style="color:white;">MD.</span><span>FAIZAN</span></a>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="skills-projects.html">Skills & Projects</a>
+    <a href="academics.html">Academics</a>
+    <a href="contact.html" class="active">Contact Us</a>
+  </div>
+</nav>
+
+<main>
+  <h1 class="title">Contact <span>Us</span></h1>
+
+  <section class="contact-box">
+    <h3>Get In Touch</h3>
+
+    <div class="contact-list">
+      <div class="contact-row">
+        <span class="contact-name">Gmail</span>
+        <a class="contact-btn" href="https://mail.google.com/mail/?view=cm&to=Thestreetshow9@gmail.com" target="_blank" rel="noopener">Compose Mail</a>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-name">GitHub</span>
+        <a class="contact-btn" href="https://github.com/FaizanKhanHacker" target="_blank" rel="noopener">Visit Profile</a>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-name">LinkedIn</span>
+        <a class="contact-btn" href="https://www.linkedin.com/in/mohammad-faizan-8b92b7285/" target="_blank" rel="noopener">Visit Profile</a>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-name">YouTube</span>
+        <a class="contact-btn" href="https://www.youtube.com/@theHackerlevelingup" target="_blank" rel="noopener">Visit Profile</a>
+      </div>
+    </div>
+
+    <p>
+      Open for collaborations, freelance work, internships, and creative opportunities.
+    </p>
+  </section>
+</main>
+
+</body>
+</html>

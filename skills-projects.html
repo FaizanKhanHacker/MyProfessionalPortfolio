@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills & Projects | Faizan Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    body{
+      background:#070707;
+      color:#f0ece4;
+      font-family:'Manrope',sans-serif;
+      padding-bottom:50px;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:24px;
+      padding:20px 8%;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:#070707;
+    }
+
+    .logo{
+      color:#f5c518;
+      font-family:'Anton',sans-serif;
+      letter-spacing:2px;
+      font-size:34px;
+      text-decoration:none;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-size:13px;
+      text-transform:uppercase;
+      transition:color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active{
+      color:#f5c518;
+    }
+
+    .title{
+      padding:70px 8% 40px;
+      font-family:'Anton',sans-serif;
+      font-size:clamp(3rem,7vw,5rem);
+      line-height:1;
+    }
+
+    .title span{
+      color:#f5c518;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:25px;
+      padding:0 8%;
+    }
+
+    .card{
+      background:#111111;
+      border:1px solid rgba(255,255,255,0.08);
+      padding:30px;
+      border-radius:18px;
+    }
+
+    .card h3{
+      color:#f5c518;
+      margin-bottom:15px;
+    }
+
+    .card h2{
+      color:#f5c518;
+      margin-bottom:15px;
+    }
+
+    .project-heading{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:15px;
+    }
+
+    .project-heading h3{
+      margin-bottom:0;
+    }
+
+    .project-heading h2{
+      color:#f0ece4;
+      margin-bottom:0;
+    }
+
+    .project-btn{
+      display:inline-block;
+      background:#f5c518;
+      color:#070707;
+      padding:10px 18px;
+      border-radius:4px;
+      text-decoration:none;
+      font-size:13px;
+      font-weight:700;
+      text-transform:uppercase;
+      transition:background 0.3s ease, transform 0.3s ease;
+    }
+
+    .project-btn:hover{
+      background:#ffd94d;
+      transform:translateY(-2px);
+    }
+
+    .skill-list{
+      display:grid;
+      gap:16px;
+    }
+
+    .skill-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      padding-bottom:16px;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .skill-row:last-child{
+      padding-bottom:0;
+      border-bottom:0;
+    }
+
+    .skill-name{
+      color:#f0ece4;
+      font-weight:700;
+      font-size:1.05rem;
+    }
+
+    .skill-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .skill-actions.vertical{
+      align-items:flex-start;
+      flex-direction:column;
+    }
+
+    .project-preview{
+      width:100%;
+      height:260px;
+      margin:18px 0 22px;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.08);
+      background:#070707;
+    }
+
+    .project-preview img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      display:block;
+    }
+
+    .highlight{
+      color:#f5c518;
+      font-weight:700;
+    }
+
+    .card p,
+    .card li{
+      color:rgba(240,236,228,0.7);
+      line-height:1.8;
+    }
+
+    ul{
+      padding-left:18px;
+    }
+
+    @media(max-width:900px){
+      nav{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:14px;
+        padding:18px 7%;
+      }
+
+      .logo{
+        font-size:40px;
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:520px){
+      nav{
+        gap:12px;
+        padding:8px 12px 18px;
+      }
+
+      .logo{
+        font-size:36px;
+      }
+
+      .nav-links{
+        gap:17px;
+      }
+
+      .nav-links a{
+        font-size:12px;
+      }
+
+      .project-heading{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .skill-row{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .project-preview{
+        height:200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><span style="color:white;">MD.</span><span>FAIZAN</span></a>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="skills-projects.html" class="active">Skills & Projects</a>
+    <a href="academics.html">Academics</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+</nav>
+
+<main>
+  <h1 class="title">Skills & <span>Projects</span></h1>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Technical Skills</h2>
+
+      <div class="skill-list">
+        <div class="skill-row">
+          <span class="skill-name">Excel</span>
+          <div class="skill-actions vertical">
+            <a class="project-btn" href="1. Excel beginner _ Faizan Khan.pdf" download>Download Certificate 1</a>
+            <a class="project-btn" href="1. Excel Intermediate _ Faizan khan.pdf" download>Download Certificate 2</a>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-name">CSS</span>
+          <div class="skill-actions">
+            <a class="project-btn" href="1. CSS Certificate _ Faizan Khan.pdf" download>Download Certificate</a>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-name">HTML</span>
+          <div class="skill-actions">
+            <a class="project-btn" href="1. HTML Certificate _ Faizan Khan.pdf" download>Download Certificate</a>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-name">JS</span>
+          <div class="skill-actions">
+            <a class="project-btn" href="1. JS Certificate _ Faizan Khan.pdf" download>Download Certificate</a>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-name">Digital Literacy</span>
+          <div class="skill-actions">
+            <a class="project-btn" href="Digital Education Certificate .jpg" download>Download Certificate</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>About Experience and Proficiency</h2>
+
+      <div class="project-preview">
+        <img src="experience.png" alt="Experience and proficiency preview">
+      </div>
+
+      <p>
+        This section of my portfolio showcases the <span class="highlight">certifications I have earned</span> and the <span class="highlight">projects I have developed</span> throughout my learning journey in technology and web development. It represents my practical experience, continuous improvement, and dedication toward building <span class="highlight">real-world digital solutions</span>.
+      </p>
+
+      <p>
+        My certifications include <span class="highlight">Excel</span>, <span class="highlight">HTML</span>, <span class="highlight">CSS</span>, <span class="highlight">JavaScript</span>, and <span class="highlight">Digital Literacy</span>, which helped strengthen my understanding of frontend development, problem-solving, digital tools, and responsive web design. Alongside certifications, this section also highlights the projects I have worked on so far, reflecting both my technical growth and creative approach toward <span class="highlight">development and user experience design</span>.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="project-heading">
+        <h2>Modelling Portfolio Website</h2>
+        <a class="project-btn" href="https://faizankhanhacker.github.io/Modelling/" target="_blank" rel="noopener">Visit Project</a>
+      </div>
+
+      <div class="project-preview">
+        <img src="modelling.jpg" alt="Modelling portfolio website preview">
+      </div>
+
+      <p>
+        Designed and developed a <span class="highlight">modern, responsive portfolio website</span> tailored for the <span class="highlight">modelling and personal branding industry</span>. The project included professionally structured sections such as About, Gallery, Portfolio Showcase, Contact, Social Links, and <span class="highlight">Interactive Navigation</span> to create a strong digital presence.
+      </p>
+
+      <p>
+        Focused on <span class="highlight">clean UI/UX design</span>, smooth responsiveness, and <span class="highlight">visually engaging layouts</span> to enhance presentation quality across devices. Integrated modern frontend practices including responsive web design, optimized image handling, interactive components, and <span class="highlight">performance-focused styling</span>.
+      </p>
+
+      <p>
+        This project helped strengthen my skills in <span class="highlight">frontend development</span>, visual storytelling, <span class="highlight">branding-oriented design</span>, and user-focused website architecture while combining <span class="highlight">creativity with technical implementation</span>.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="project-heading">
+        <h2>Body Building Tracker</h2>
+        <a class="project-btn" href="https://faizankhanhacker.github.io/5.-Body/" target="_blank" rel="noopener">Visit Project</a>
+      </div>
+
+      <div class="project-preview">
+        <img src="chrome_60qku0os3o.png" alt="Body Building Tracker project preview">
+      </div>
+
+      <p>
+        Developed a <span class="highlight">fitness-focused web application</span> that helps users track <span class="highlight">bodybuilding progress</span>, compare physical transformation over time, and stay focused on <span class="highlight">long-term fitness goals</span>.
+      </p>
+
+      <p>
+        The platform includes <span class="highlight">workout tracking</span>, goal-based progress monitoring, and <span class="highlight">exercise tutorials</span> to improve workout performance and technique.
+      </p>
+
+      <p>
+        Built with a <span class="highlight">responsive and user-friendly interface</span>, this project enhanced my skills in frontend development, <span class="highlight">UI/UX design</span>, responsive layouts, and <span class="highlight">user-centered web application development</span>.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="project-heading">
+        <h2>To-Do List &amp; Calculator</h2>
+        <a class="project-btn" href="https://faizankhanhacker.github.io/javascript/" target="_blank" rel="noopener">Visit Project</a>
+      </div>
+
+      <div class="project-preview">
+        <img src="chrome_prT2QtNzDQ.png" alt="To-Do List and Calculator project preview">
+      </div>
+
+      <p>
+        Developed beginner-friendly <span class="highlight">To-Do List</span> and <span class="highlight">Calculator web applications</span> as part of my early JavaScript learning journey. These projects helped me understand core frontend development concepts including <span class="highlight">JavaScript functions</span>, DOM manipulation, event handling, and interactive user interface behavior.
+      </p>
+
+      <p>
+        The To-Do List application allowed users to add, manage, and complete tasks dynamically, while the Calculator project helped me understand <span class="highlight">logical operations</span>, function-based calculations, and <span class="highlight">real-time input handling</span>. Through these projects, I explored how JavaScript brings static web pages to life by creating responsive and interactive experiences.
+      </p>
+
+      <p>
+        These projects became an important milestone in improving my <span class="highlight">problem-solving skills</span>, programming logic, and confidence in building <span class="highlight">functional web applications from scratch</span>.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="project-heading">
+        <h2>Art Gallery Website</h2>
+        <a class="project-btn" href="https://faizankhanhacker.github.io/MyPortFolio/" target="_blank" rel="noopener">Visit Project</a>
+      </div>
+
+      <div class="project-preview">
+        <img src="chrome_qILwtjyL5N.png" alt="Art Gallery Website project preview">
+      </div>
+
+      <p>
+        Designed and developed a <span class="highlight">professional art gallery website</span> to showcase photography and creative work in a modern, <span class="highlight">client-focused environment</span>. The platform allows visual projects to be presented professionally for collaborations, branding, and <span class="highlight">potential client deals</span>.
+      </p>
+
+      <p>
+        While building this project, I gained experience in <span class="highlight">frontend development</span>, responsive design, <span class="highlight">UI/UX principles</span>, and digital presentation techniques. This project reflects my vision of combining <span class="highlight">creativity with technology</span> to create visually engaging and professionally structured web experiences.
+      </p>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>
